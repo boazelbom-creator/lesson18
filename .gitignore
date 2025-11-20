@@ -1,0 +1,13 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Data files (optional - comment out if you want to include them)
+spam_dataset.csv
+
+# OS files
+.DS_Store
+Thumbs.db

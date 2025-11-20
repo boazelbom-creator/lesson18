@@ -1,0 +1,78 @@
+Generate Dataset, Train Logistic Regression, and Visualize Results
+
+**Goal:**  
+Create a synthetic dataset for spam detection, train a logistic regression model from scratch, and produce visualizations.
+
+***
+
+#### **Part 1: Dataset Generation**
+
+*   **Total observations:** 2,000 (split into two groups of 1,000 each).
+*   **Features:**
+    *   `spam_keywords` = number of spam-related keywords in the email.
+    *   `num_links` = number of links in the email.
+*   **Groups:**
+    *   **Spam group (label = 1):**
+        *   `spam_keywords`: mean = 10, variance = 3
+        *   `num_links`: mean = 5, variance = 2
+    *   **Non-spam group (label = 0):**
+        *   `spam_keywords`: mean = 5, variance = 2
+        *   `num_links`: mean = 2, variance = 1
+*   **Distribution:** Use normal distribution for each feature based on given mean and variance.
+*   **Constraints:** Clip negative values to 0.
+*   **Output:** CSV file with columns: `spam_keywords`, `num_links`, `label`.
+*   **Shuffle:** Combine both groups and shuffle rows.
+
+***
+
+#### **Part 2: Logistic Regression**
+
+Perform logistic regression on this dataset and **describe the following steps in detail**:
+
+1.  **Initialize Parameters**  
+    Start with initial guesses for (\beta\_0, \beta\_1, \beta\_2).
+
+2.  **Compute Predictions**  
+    For each observation:
+    \[
+    z = \beta\_0 + \beta\_1 X\_1 + \beta\_2 X\_2
+    ]
+    Apply the sigmoid:
+    \[
+    \hat{y} = \frac{1}{1 + e^{-z}}
+    ]
+
+3.  **Calculate Loss (Cost Function)**  
+    Use negative log-likelihood:
+    \[
+    L = -\sum \[ y \log(\hat{y}) + (1-y)\log(1-\hat{y}) ]
+    ]
+
+4.  **Optimize Parameters**  
+    Use **Gradient Descent**:
+    \[
+    \beta\_j := \beta\_j - \alpha \cdot \frac{\partial L}{\partial \beta\_j}
+    ]
+
+5.  **Repeat Until Changes Are Small**
+    *   Stop when change in cost < **0.001** or after **500 iterations** (whichever comes first).
+    *   Implement **early stopping** if no improvement for 10 consecutive iterations.
+
+***
+
+#### **Additional Requirements**
+
+*   Add a new column `sigmoid` to the CSV file containing the predicted probability for each observation after training.
+*   **Visualizations:**
+    *   **3D Graph:** Plot observations (`spam_keywords`, `num_links`) and overlay the sigmoid surface showing predicted probabilities.
+    *   **2D Graph:** Plot the reduction in the cost function over iterations (training curve).
+
+***
+
+#### **Non-Functional Instructions**
+
+*   **Write the code in Python.**
+*   **Use a virtual environment** for dependency management.
+*   Recommended libraries: `numpy`, `pandas`, `matplotlib`, `mpl_toolkits.mplot3d` for 3D plotting.
+
+***
